@@ -17,7 +17,7 @@ class HostTest(TestCase):
         tools = [
             name for name in vars(module.AceMusicPlugin) if name.startswith("acemusic_")
         ]
-        self.assertEqual(len(tools), 9)
+        self.assertEqual(len(tools), 12)
         plugin = module.AceMusicPlugin(None, {"api_key": "fixture"})
         with patch.object(
             module, "invoke", return_value={"id": "saved", "state": "pending"}
