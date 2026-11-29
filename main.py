@@ -23,15 +23,17 @@ class AceMusicPlugin(Star):
 
     @filter.llm_tool(name="acemusic_generate")
     async def acemusic_generate(
-        self, event: AstrMessageEvent, prompt: str, model: str = "acemusic-v1.1"
+        self, event: AstrMessageEvent, prompt: str, model: str = "acemusic-v1.1", asset_id: str = "", asset_type: str = ""
     ) -> str:
         """Submit one paid song generation. Save its task ID.
 
         Args:
             prompt(string): Music or lyrics idea.
             model(string): Model.
+            asset_id(string): Optional owned reference asset ID.
+            asset_type(string): Matching midi, image or video type for v1.1 idea generation.
         """
-        return await self._call("generate", {"prompt": prompt, "model": model})
+        return await self._call("generate", {"prompt": prompt, "model": model, "asset_id": asset_id, "asset_type": asset_type})
 
     @filter.llm_tool(name="acemusic_custom")
     async def acemusic_custom(
@@ -177,3 +179,34 @@ class AceMusicPlugin(Star):
             page_size(number): Items per page (1–100).
         """
         return await self._call("history", {"page": page, "page_size": page_size})
+
+    @filter.llm_tool(name="acemusic_upload_asset")
+    async def acemusic_upload_asset(self, event: AstrMessageEvent, type: str, url: str, name: str = "") -> str:
+        """Submit one paid reference asset import for an enabled type.
+
+        Args:
+            type(string): midi, image or video.
+            url(string): Public HTTPS reference file URL.
+            name(string): Optional asset name.
+        """
+        return await self._call("upload_asset", {"type": type, "url": url, "name": name})
+
+    @filter.llm_tool(name="acemusic_get_asset")
+    async def acemusic_get_asset(self, event: AstrMessageEvent, id: str) -> str:
+        """Get one owned reference asset for free.
+
+        Args:
+            id(string): Asset ID from a completed import.
+        """
+        return await self._call("get_asset", {"id": id})
+
+    @filter.llm_tool(name="acemusic_list_assets")
+    async def acemusic_list_assets(self, event: AstrMessageEvent, type: str = "", page: int = 1, page_size: int = 20) -> str:
+        """List owned reference assets for free.
+
+        Args:
+            type(string): Optional midi, image or video filter.
+            page(number): Page number.
+            page_size(number): Assets per page, up to 100.
+        """
+        return await self._call("list_assets", {"type": type, "page": page, "page_size": page_size})

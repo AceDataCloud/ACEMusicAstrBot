@@ -16,6 +16,16 @@
         "key": "model",
         "kind": "model",
         "required": false
+      },
+      "asset_id": {
+        "key": "asset_id",
+        "kind": "text",
+        "required": false
+      },
+      "asset_type": {
+        "key": "asset_type",
+        "kind": "asset_type",
+        "required": false
       }
     }
   },
@@ -196,6 +206,66 @@
       "action": "list"
     },
     "fields": {
+      "page": {
+        "key": "page",
+        "kind": "page",
+        "required": false
+      },
+      "page_size": {
+        "key": "page_size",
+        "kind": "size",
+        "required": false
+      }
+    }
+  },
+  "upload_asset": {
+    "endpoint": "assets",
+    "body": {
+      "action": "upload",
+      "async": true
+    },
+    "fields": {
+      "type": {
+        "key": "type",
+        "kind": "asset_type",
+        "required": true
+      },
+      "url": {
+        "key": "url",
+        "kind": "url",
+        "required": true
+      },
+      "name": {
+        "key": "name",
+        "kind": "text",
+        "required": false
+      }
+    }
+  },
+  "get_asset": {
+    "endpoint": "assets",
+    "body": {
+      "action": "retrieve"
+    },
+    "fields": {
+      "id": {
+        "key": "id",
+        "kind": "text",
+        "required": true
+      }
+    }
+  },
+  "list_assets": {
+    "endpoint": "assets",
+    "body": {
+      "action": "retrieve"
+    },
+    "fields": {
+      "type": {
+        "key": "type",
+        "kind": "asset_type",
+        "required": false
+      },
       "page": {
         "key": "page",
         "kind": "page",
